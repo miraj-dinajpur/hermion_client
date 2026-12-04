@@ -1,0 +1,267 @@
+"use client";
+
+import { useState } from "react";
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import toast from "react-hot-toast";
+import { authClient } from "@/lib/auth-client";
+import {
+  HeartHandshake,
+  Eye,
+  EyeOff,
+  Mail,
+  LockKeyhole,
+  ArrowRight,
+} from "lucide-react";
+
+const SignInPage = () => {
+  const router = useRouter();
+
+  const [showPassword, setShowPassword] = useState(false);
+  const [isLoading, setIsLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
+
+  const [formData, setFormData] = useState({
+    email: "",
+    password: "",
+  });
+
+  // Handle input changes
+  const handleChange = (e) => {
+    const { name, value } = e.target;
+
+    setFormData((prev) => ({
+      ...prev,
+      [name]: value,
+    }));
+  };
+
+  // Email and Password Sign In
+  const handleSubmit = async (e) => {
+    e.preventDefault();
+
+    try {
+      setIsLoading(true);
+
+      const { data, error } = await authClient.signIn.email({
+        email: formData.email,
+        password: formData.password,
+        callbackURL: "/",
+      });
+
+      if (error) {
+        toast.error(error.message || "Invalid email or password!");
+        return;
+      }
+
+      if (data) {
+        toast.success("Signed in successfully!");
+
+        router.push("/");
+        router.refresh();
+      }
+    } catch (error) {
+      console.error("Sign In Error:", error);
+      toast.error("Something went wrong. Please try again!");
+    } finally {
+      setIsLoading(false);
+    }
+  };
+
+  // Google Sign In
+  const handleGoogleSignIn = async () => {
+    try {
+      setIsGoogleLoading(true);
+
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      });
+
+      if (error) {
+        toast.error(error.message || "Google Sign In failed!");
+        setIsGoogleLoading(false);
+      }
+    } catch (error) {
+      console.error("Google Sign In Error:", error);
+      toast.error("Unable to sign in with Google!");
+      setIsGoogleLoading(false);
+    }
+  };
+
+  return (
+    <main className="flex min-h-[85vh] items-center justify-center bg-[#f8faff] px-5 py-12">
+      <div className="grid w-full max-w-5xl overflow-hidden rounded-3xl border border-slate-100 bg-white shadow-xl shadow-blue-100/50 lg:grid-cols-2">
+        {/* Left Side */}
+        <div className="relative hidden flex-col justify-between overflow-hidden bg-gradient-to-br from-blue-600 via-indigo-600 to-purple-700 p-10 text-white lg:flex">
+          <div className="absolute -right-24 -top-24 h-72 w-72 rounded-full bg-white/10 blur-2xl" />
+
+          <div className="relative z-10 flex items-center gap-3">
+            <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-white/20">
+              <HeartHandshake size={28} />
+            </div>
+
+            <h2 className="text-2xl font-extrabold">ImpactHub</h2>
+          </div>
+
+          <div className="relative z-10">
+            <p className="mb-4 text-sm font-semibold tracking-widest text-blue-100">
+              WELCOME BACK
+            </p>
+
+            <h1 className="text-4xl font-extrabold leading-tight">
+              Your Community Needs Your Impact.
+            </h1>
+
+            <p className="mt-6 text-sm leading-8 text-blue-100">
+              Sign in to discover upcoming events, manage your activities and
+              connect with people making a difference in their communities.
+            </p>
+          </div>
+
+          <p className="relative z-10 text-xs text-blue-100">
+            Together, we make a difference.
+          </p>
+        </div>
+
+        {/* Right Side - Sign In Form */}
+        <div className="p-7 sm:p-10 lg:p-12">
+          {/* Mobile Logo */}
+          <div className="mb-8 lg:hidden">
+            <div className="flex items-center gap-2 text-xl font-extrabold text-slate-900">
+              <HeartHandshake className="text-purple-600" size={27} />
+              ImpactHub
+            </div>
+          </div>
+
+          {/* Heading */}
+          <div>
+            <h2 className="text-3xl font-extrabold tracking-tight text-slate-900">
+              Welcome Back!
+            </h2>
+
+            <p className="mt-3 text-sm text-slate-500">
+              Sign in to continue your journey with ImpactHub.
+            </p>
+          </div>
+
+          {/* Form */}
+          <form onSubmit={handleSubmit} className="mt-8 space-y-5">
+            {/* Email */}
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
+                Email Address
+              </label>
+
+              <div className="relative">
+                <Mail
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                />
+
+                <input
+                  type="email"
+                  name="email"
+                  value={formData.email}
+                  onChange={handleChange}
+                  placeholder="example@email.com"
+                  autoComplete="email"
+                  required
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-4 text-sm text-slate-800 outline-none transition focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100"
+                />
+              </div>
+            </div>
+
+            {/* Password */}
+            <div>
+              <label className="mb-2 block text-sm font-semibold text-slate-700">
+                Password
+              </label>
+
+              <div className="relative">
+                <LockKeyhole
+                  size={18}
+                  className="absolute left-4 top-1/2 -translate-y-1/2 text-slate-400"
+                />
+
+                <input
+                  type={showPassword ? "text" : "password"}
+                  name="password"
+                  value={formData.password}
+                  onChange={handleChange}
+                  placeholder="Enter your password"
+                  autoComplete="current-password"
+                  required
+                  className="w-full rounded-xl border border-slate-200 bg-slate-50 py-3.5 pl-11 pr-12 text-sm text-slate-800 outline-none transition focus:border-purple-400 focus:bg-white focus:ring-4 focus:ring-purple-100"
+                />
+
+                <button
+                  type="button"
+                  onClick={() => setShowPassword(!showPassword)}
+                  className="absolute right-4 top-1/2 -translate-y-1/2 text-slate-400 transition hover:text-purple-600"
+                  aria-label="Toggle password visibility"
+                >
+                  {showPassword ? <EyeOff size={19} /> : <Eye size={19} />}
+                </button>
+              </div>
+            </div>
+
+            {/* Submit Button */}
+            <button
+              type="submit"
+              disabled={isLoading || isGoogleLoading}
+              className="group flex w-full items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 py-3.5 text-sm font-bold text-white shadow-lg shadow-purple-100 transition hover:-translate-y-0.5 hover:shadow-xl disabled:cursor-not-allowed disabled:opacity-60"
+            >
+              {isLoading ? "Signing In..." : "Sign In"}
+
+              {!isLoading && (
+                <ArrowRight
+                  size={18}
+                  className="transition group-hover:translate-x-1"
+                />
+              )}
+            </button>
+          </form>
+
+          {/* Divider */}
+          <div className="my-7 flex items-center gap-4">
+            <div className="h-px flex-1 bg-slate-200" />
+
+            <span className="text-xs font-medium text-slate-400">
+              OR CONTINUE WITH
+            </span>
+
+            <div className="h-px flex-1 bg-slate-200" />
+          </div>
+
+          {/* Google Sign In */}
+          <button
+            type="button"
+            onClick={handleGoogleSignIn}
+            disabled={isLoading || isGoogleLoading}
+            className="cursor-pointer flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white py-3.5 text-sm font-semibold text-slate-700 transition hover:border-purple-300 hover:bg-purple-50 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <span className="text-lg font-bold text-blue-600">G</span>
+
+            {isGoogleLoading
+              ? "Connecting to Google..."
+              : "Continue with Google"}
+          </button>
+
+          {/* Sign Up Link */}
+          <p className="mt-8 text-center text-sm text-slate-500">
+            Don't have an account?{" "}
+            <Link
+              href="/signup"
+              className="font-bold text-purple-600 transition hover:text-blue-600"
+            >
+              Sign Up
+            </Link>
+          </p>
+        </div>
+      </div>
+    </main>
+  );
+};
+
+export default SignInPage;

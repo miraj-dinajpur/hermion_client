@@ -22,6 +22,7 @@ const SignUpPage = () => {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const [isLoading, setIsLoading] = useState(false);
+  const [isGoogleLoading, setIsGoogleLoading] = useState(false);
 
   const [formData, setFormData] = useState({
     name: "",
@@ -90,6 +91,26 @@ const SignUpPage = () => {
       toast.error("Something went wrong. Please try again!");
     } finally {
       setIsLoading(false);
+    }
+  };
+  // Google Sign In
+  const handleGoogleSignIn = async () => {
+    try {
+      setIsGoogleLoading(true);
+
+      const { error } = await authClient.signIn.social({
+        provider: "google",
+        callbackURL: "/",
+      });
+
+      if (error) {
+        toast.error(error.message || "Google Sign In failed!");
+        setIsGoogleLoading(false);
+      }
+    } catch (error) {
+      console.error("Google Sign In Error:", error);
+      toast.error("Unable to sign in with Google!");
+      setIsGoogleLoading(false);
     }
   };
 
@@ -310,6 +331,30 @@ const SignUpPage = () => {
               )}
             </button>
           </form>
+
+          <div className="my-7 flex items-center gap-4">
+            <div className="h-px flex-1 bg-slate-200" />
+
+            <span className="text-xs font-medium text-slate-400">
+              OR CONTINUE WITH
+            </span>
+
+            <div className="h-px flex-1 bg-slate-200" />
+          </div>
+
+          {/* Google Sign In */}
+          <button
+            type="button"
+            onClick={handleGoogleSignIn}
+            disabled={isLoading || isGoogleLoading}
+            className="cursor-pointer flex w-full items-center justify-center gap-3 rounded-xl border border-slate-200 bg-white py-3.5 text-sm font-semibold text-slate-700 transition hover:border-purple-300 hover:bg-purple-50 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            <span className="text-lg font-bold text-blue-600">G</span>
+
+            {isGoogleLoading
+              ? "Connecting to Google..."
+              : "Continue with Google"}
+          </button>
 
           {/* Sign In Link */}
           <p className="mt-7 text-center text-sm text-slate-500">
