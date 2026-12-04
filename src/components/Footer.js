@@ -87,7 +87,7 @@ const Footer = () => {
 
           <div className="flex flex-col gap-4">
             <Link
-              href="/events"
+              href="/create-event"
               className="flex items-center gap-1 text-sm text-slate-500 transition hover:text-purple-600"
             >
               Create an Event

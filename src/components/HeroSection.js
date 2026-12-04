@@ -60,7 +60,7 @@ const HeroSection = () => {
             </Link>
 
             <Link
-              href="/events"
+              href="/create-event"
               className="rounded-xl border border-slate-200 bg-white px-6 py-3.5 text-sm font-bold text-slate-700 transition hover:border-purple-300 hover:text-purple-600"
             >
               Create an event
