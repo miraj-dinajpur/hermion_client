@@ -1,6 +1,7 @@
 import FeaturesSection from "@/components/FeaturesSection";
 import GallerySection from "@/components/GallerySection";
 import HeroSection from "@/components/HeroSection";
+import NewsletterSection from "@/components/NewsletterSection";
 import RecentEventsSection from "@/components/RecentEventsSection";
 
 const HomePage = () => {
@@ -10,6 +11,7 @@ const HomePage = () => {
       <FeaturesSection/>
       <RecentEventsSection />
       <GallerySection/>
+      <NewsletterSection/>
     </main>
   );
 };
