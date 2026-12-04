@@ -35,8 +35,8 @@ ImpactHub is a community-driven social development events platform. It helps peo
 ### 1. Clone the repository
 
 ```bash
-git clone <YOUR_CLIENT_REPOSITORY_URL>
-cd <YOUR_CLIENT_FOLDER>
+git clone https://github.com/miraj-dinajpur/hermion_client.git
+cd hermion_client
 ```
 
 ### 2. Install dependencies
@@ -58,7 +58,6 @@ GOOGLE_CLIENT_ID=<YOUR_GOOGLE_CLIENT_ID>
 GOOGLE_CLIENT_SECRET=<YOUR_GOOGLE_CLIENT_SECRET>
 ```
 
-Never commit real secrets or `.env.local` to GitHub.
 
 ### 4. Start the development server
 
