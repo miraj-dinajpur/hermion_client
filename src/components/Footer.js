@@ -5,7 +5,7 @@ import { FaFacebook, FaInstagram, FaLinkedin } from "react-icons/fa6";
 
 const Footer = () => {
   return (
-    <footer className="mt-20 border-t border-slate-100 bg-white">
+    <footer className=" border-t border-slate-100 bg-white">
       <div className="mx-auto grid max-w-7xl gap-12 px-5 py-14 sm:grid-cols-2 lg:grid-cols-4 lg:px-8">
         {/* Brand Information */}
         <div className="sm:col-span-2 lg:col-span-2">

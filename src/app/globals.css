@@ -1,9 +1,25 @@
 @import "tailwindcss";
 @import "@heroui/styles";
 
+@custom-variant dark (&:where(.dark, .dark *));
+
+/* =========================
+   LIGHT THEME
+========================= */
+
 :root {
+  color-scheme: light;
+
   --background: #f8faff;
   --foreground: #172554;
+
+  --surface: #ffffff;
+  --surface-secondary: #f1f5f9;
+
+  --text-primary: #172554;
+  --text-secondary: #64748b;
+
+  --border: #e2e8f0;
 
   --primary: #2563eb;
   --secondary: #7c3aed;
@@ -13,6 +29,37 @@
       #4f46e5 50%,
       #7c3aed 100%);
 }
+
+/* =========================
+   DARK THEME
+========================= */
+
+.dark {
+  color-scheme: dark;
+
+  --background: #0f172a;
+  --foreground: #f1f5f9;
+
+  --surface: #1e293b;
+  --surface-secondary: #334155;
+
+  --text-primary: #f1f5f9;
+  --text-secondary: #cbd5e1;
+
+  --border: #334155;
+
+  --primary: #60a5fa;
+  --secondary: #a78bfa;
+
+  --gradient: linear-gradient(110deg,
+      #2563eb 0%,
+      #4f46e5 50%,
+      #7c3aed 100%);
+}
+
+/* =========================
+   GLOBAL STYLES
+========================= */
 
 * {
   box-sizing: border-box;
@@ -24,12 +71,90 @@ html {
 
 body {
   margin: 0;
-  background: var(--background);
+  background-color: var(--background);
   color: var(--foreground);
   font-family: Arial, Helvetica, sans-serif;
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
 }
+
+/* Common surfaces */
+
+header,
+footer {
+  background-color: var(--surface);
+  color: var(--text-primary);
+  transition:
+    background-color 0.3s ease,
+    color 0.3s ease;
+}
+
+/* Reusable theme utility classes */
+
+.theme-bg {
+  background-color: var(--background);
+}
+
+.theme-surface {
+  background-color: var(--surface);
+}
+
+.theme-surface-secondary {
+  background-color: var(--surface-secondary);
+}
+
+.theme-text {
+  color: var(--text-primary);
+}
+
+.theme-muted {
+  color: var(--text-secondary);
+}
+
+.theme-border {
+  border-color: var(--border);
+}
+
+/* Selection */
 
 ::selection {
   background: #c4b5fd;
   color: #312e81;
+}
+
+/* =================================
+   GLOBAL DARK MODE OVERRIDES
+================================= */
+
+@layer utilities {
+
+  /* Common backgrounds */
+  .dark .bg-white {
+    background-color: var(--surface);
+  }
+
+  .dark .bg-slate-50,
+  .dark .bg-slate-100 {
+    background-color: var(--surface-secondary);
+  }
+
+  /* Common text colors */
+  .dark .text-slate-900,
+  .dark .text-slate-800,
+  .dark .text-slate-700 {
+    color: var(--text-primary);
+  }
+
+  .dark .text-slate-600,
+  .dark .text-slate-500,
+  .dark .text-slate-400 {
+    color: var(--text-secondary);
+  }
+
+  /* Common borders */
+  .dark .border-slate-100,
+  .dark .border-slate-200 {
+    border-color: var(--border);
+  }
 }

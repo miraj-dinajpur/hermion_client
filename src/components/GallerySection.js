@@ -33,19 +33,20 @@ const galleryImages = [
 
 const GallerySection = () => {
   return (
-    <section className="bg-white px-4 py-16 md:px-8">
+    <section className="bg-white px-4 py-16 transition-colors duration-300 dark:bg-slate-950 md:px-8">
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
         <div className="mb-10 text-center">
-          <p className="mb-3 font-semibold uppercase tracking-widest text-blue-600">
+          <p className="mb-3 font-semibold uppercase tracking-widest text-blue-600 dark:text-blue-400">
             Our Activities
           </p>
 
-          <h2 className="text-3xl font-bold text-gray-900 md:text-4xl">
-            Moments of <span className="text-purple-600">Impact</span>
+          <h2 className="text-3xl font-bold text-gray-900 dark:text-white md:text-4xl">
+            Moments of{" "}
+            <span className="text-purple-600 dark:text-purple-400">Impact</span>
           </h2>
 
-          <p className="mx-auto mt-4 max-w-2xl text-gray-600">
+          <p className="mx-auto mt-4 max-w-2xl text-gray-600 dark:text-slate-300">
             A glimpse of the activities and initiatives that bring communities
             together and create positive change.
           </p>
@@ -53,10 +54,10 @@ const GallerySection = () => {
 
         {/* Gallery Grid */}
         <div className="grid grid-cols-1 gap-6 sm:grid-cols-2 lg:grid-cols-3">
-          {galleryImages.map((item, index) => (
+          {galleryImages.map((item) => (
             <div
-              key={index}
-              className="group overflow-hidden rounded-2xl bg-gray-100 shadow-sm"
+              key={item.title}
+              className="group overflow-hidden rounded-2xl bg-gray-100 shadow-sm transition duration-300 dark:bg-slate-800"
             >
               <div className="relative h-64 overflow-hidden">
                 <img

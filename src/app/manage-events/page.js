@@ -244,7 +244,7 @@ const ManageEventsPage = () => {
   if (!user) return null;
 
   return (
-    <main className="min-h-screen bg-[#f8faff] px-5 py-14">
+    <main className="min-h-screen bg-[#f8faff] dark:bg-gray-700 px-5 py-14">
       <div className="mx-auto max-w-7xl">
         {/* Heading */}
         <div className="mb-12 text-center">

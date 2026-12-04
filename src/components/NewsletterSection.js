@@ -2,11 +2,12 @@ import { ArrowRight, Mail, Sparkles } from "lucide-react";
 
 const NewsletterSection = () => {
   return (
-    <section className="bg-[#f8faff] px-4 py-20 md:px-8">
+    <section className="bg-[#f8faff] px-4 py-20 transition-colors duration-300 dark:bg-[#0f172a] md:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#172554] via-[#3730a3] to-[#6d28d9] px-6 py-12 shadow-xl md:px-12 md:py-16 lg:px-16">
+        <div className="relative overflow-hidden rounded-[2rem] bg-gradient-to-br from-[#172554] via-[#3730a3] to-[#6d28d9] px-6 py-12 shadow-xl dark:shadow-purple-950/30 md:px-12 md:py-16 lg:px-16">
           {/* Decorative Background */}
           <div className="absolute -right-20 -top-24 h-72 w-72 rounded-full bg-purple-400/20 blur-3xl" />
+
           <div className="absolute -bottom-28 -left-20 h-72 w-72 rounded-full bg-blue-400/20 blur-3xl" />
 
           <div className="relative grid items-center gap-12 lg:grid-cols-2">
@@ -47,7 +48,7 @@ const NewsletterSection = () => {
                 <input
                   type="email"
                   placeholder="Enter your email address"
-                  className="min-w-0 flex-1 rounded-xl border border-white/20 bg-white px-4 py-3.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:ring-2 focus:ring-purple-300"
+                  className="min-w-0 flex-1 rounded-xl border border-white/20 bg-white px-4 py-3.5 text-sm text-gray-800 outline-none transition placeholder:text-gray-400 focus:ring-2 focus:ring-purple-300 dark:bg-slate-900/80 dark:text-white dark:placeholder:text-slate-400 dark:focus:ring-purple-400"
                 />
 
                 <button

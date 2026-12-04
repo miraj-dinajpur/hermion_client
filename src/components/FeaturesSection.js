@@ -33,7 +33,10 @@ const features = [
 
 const FeaturesSection = () => {
   return (
-    <section id="about" className="bg-white px-5 py-20 md:py-24">
+    <section
+      id="about"
+      className="bg-white dark:bg-[#0f172a] px-5 py-20 md:py-24"
+    >
       <div className="mx-auto max-w-7xl">
         {/* Section Heading */}
         <div className="mx-auto max-w-2xl text-center">
@@ -63,7 +66,7 @@ const FeaturesSection = () => {
             return (
               <div
                 key={index}
-                className="group rounded-2xl border border-slate-100 bg-[#FAFBFF] p-7 transition duration-300 hover:-translate-y-2 hover:border-purple-200 hover:bg-white hover:shadow-xl hover:shadow-purple-100/60"
+                className="group rounded-2xl border dark:bg-[#0f172a] border-slate-100 bg-[#FAFBFF] p-7 transition duration-300 hover:-translate-y-2 hover:border-purple-200 hover:bg-white dark:hover:bg-gray-600 dark:hover:shadow-xl dark:hover:shadow-purple-100/60"
               >
                 {/* Icon */}
                 <div className="flex h-14 w-14 items-center justify-center rounded-2xl bg-gradient-to-br from-blue-100 to-purple-100 text-purple-600 transition duration-300 group-hover:from-blue-600 group-hover:to-purple-600 group-hover:text-white">
