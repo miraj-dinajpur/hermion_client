@@ -1,10 +1,12 @@
-import React from 'react';
+import FeaturesSection from "@/components/FeaturesSection";
+import HeroSection from "@/components/HeroSection";
 
 const HomePage = () => {
   return (
-    <div>
-      Hello home
-    </div>
+    <main>
+      <HeroSection />
+      <FeaturesSection/>
+    </main>
   );
 };
 
