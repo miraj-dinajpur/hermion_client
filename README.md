@@ -1,36 +1,73 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://github.com/vercel/next.js/tree/canary/packages/create-next-app).
+# ImpactHub
 
-## Getting Started
+ImpactHub is a community-driven social development events platform. It helps people discover upcoming community activities, create events, join initiatives, and manage the events they organize.
 
-First, run the development server:
+## Live Website
+
+[Visit ImpactHub](https://hermionefrontend.vercel.app)
+
+## Features
+
+- **Discover Upcoming Events:** Browse upcoming community events with their images, locations, categories, and dates.
+- **Create Community Events:** Signed-in users can publish events with a title, description, event type, image URL, location, and future date.
+- **Join Events:** Authenticated users can join upcoming events and view the events they have joined.
+- **Manage Your Events:** Event creators can view, update, and delete their own events.
+- **Authentication:** Sign up and sign in with email and password, or continue with Google.
+- **Recent Events:** The homepage displays the six nearest upcoming events from the database.
+- **Light and Dark Theme:** Switch between light and dark appearance.
+- **Responsive Interface:** Layouts adapt to desktop, tablet, and mobile screens.
+
+## Technologies Used
+
+- Next.js (App Router)
+- JavaScript
+- Tailwind CSS
+- HeroUI
+- Better Auth
+- MongoDB
+- Express.js
+- JWT and JOSE
+- React Hot Toast
+- Lucide React
+
+## Run Locally
+
+### 1. Clone the repository
+
+```bash
+git clone <YOUR_CLIENT_REPOSITORY_URL>
+cd <YOUR_CLIENT_FOLDER>
+```
+
+### 2. Install dependencies
+
+```bash
+npm install
+```
+
+### 3. Configure environment variables
+
+Create a `.env.local` file in the client folder:
+
+```env
+NEXT_PUBLIC_API_URL=http://localhost:8000
+BETTER_AUTH_URL=http://localhost:3000
+BETTER_AUTH_SECRET=<YOUR_BETTER_AUTH_SECRET>
+MONGODB_URI=<YOUR_MONGODB_CONNECTION_STRING>
+GOOGLE_CLIENT_ID=<YOUR_GOOGLE_CLIENT_ID>
+GOOGLE_CLIENT_SECRET=<YOUR_GOOGLE_CLIENT_SECRET>
+```
+
+Never commit real secrets or `.env.local` to GitHub.
+
+### 4. Start the development server
 
 ```bash
 npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Open [http://localhost:3000](http://localhost:3000) in your browser.
 
-You can start editing the page by modifying `app/page.js`. The page auto-updates as you edit the file.
+## Project Goal
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
-
-## Learn More
-
-To learn more about Next.js, take a look at the following resources:
-
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
-
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
-
-## Deploy on Vercel
-
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
-
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+ImpactHub aims to bring people together through meaningful social development activities and community initiatives.
