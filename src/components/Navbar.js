@@ -71,13 +71,39 @@ const Navbar = () => {
         </Link>
 
         {/* Desktop Navigation */}
-        <div className="hidden items-center gap-8 md:flex">
+
+        <div className="hidden items-center gap-6 md:flex">
           <Link
             href="/"
             className="text-sm font-semibold text-slate-700 transition hover:text-blue-600"
           >
             Home
           </Link>
+
+          {user && (
+            <>
+              <Link
+                href="/create-event"
+                className="text-sm font-semibold text-slate-700 transition hover:text-blue-600"
+              >
+                Create Event
+              </Link>
+
+              <Link
+                href="/manage-events"
+                className="text-sm font-semibold text-slate-700 transition hover:text-blue-600"
+              >
+                Manage Events
+              </Link>
+
+              <Link
+                href="/joined-events"
+                className="text-sm font-semibold text-slate-700 transition hover:text-blue-600"
+              >
+                Joined Events
+              </Link>
+            </>
+          )}
 
           <Link
             href="/events"
@@ -213,6 +239,31 @@ const Navbar = () => {
               >
                 Home
               </Link>
+
+              {user && (
+                <>
+                  <Link
+                    href="/create-event"
+                    className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-blue-50 hover:text-blue-600"
+                  >
+                    Create Event
+                  </Link>
+
+                  <Link
+                    href="/manage-events"
+                    className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600"
+                  >
+                    Manage Events
+                  </Link>
+
+                  <Link
+                    href="/joined-events"
+                    className="rounded-lg px-3 py-2.5 text-sm font-semibold text-slate-700 hover:bg-purple-50 hover:text-purple-600"
+                  >
+                    Joined Events
+                  </Link>
+                </>
+              )}
 
               <Link
                 href="/events"
