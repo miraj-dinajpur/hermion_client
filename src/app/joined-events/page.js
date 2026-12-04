@@ -191,7 +191,7 @@ const JoinedEventsPage = () => {
 
                       <Link
                         href={`/events/${joined.eventId}`}
-                        className="mt-auto mt-7 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-3 text-sm font-bold text-white transition hover:shadow-lg hover:shadow-purple-200"
+                        className=" mt-5 flex items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-blue-600 to-purple-600 px-5 py-3 text-sm font-bold text-white transition hover:shadow-lg hover:shadow-purple-200"
                       >
                         View Event
                         <ArrowRight size={17} />
